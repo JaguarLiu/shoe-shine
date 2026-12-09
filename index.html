@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shoe Shine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="device-stage" id="device-stage">
+    <div id="app" class="phone-frame">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Compact Mobile Top HUD -->
+      <header class="hud-top">
+        <div class="brand-block">
+          <h1>Shoe Shine</h1>
+        </div>
+
+        <div class="top-controls">
+          <button id="btn-shoe-picker" class="icon-btn" title="選擇 / 更換皮鞋款式">
+            <span class="btn-icon">👞</span>
+          </button>
+          <button id="btn-tilt-mode" class="icon-btn" title="傾斜檢查光澤">
+            <span class="btn-icon">↻</span>
+          </button>
+          <button id="btn-sound" class="icon-btn active" title="ASMR 音效">
+            <span class="btn-icon" id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-view-mode" class="icon-btn active" title="切換手機版型 / 滿版">
+            <span class="btn-icon" id="view-icon">📱</span>
+          </button>
+          <button id="btn-reset" class="icon-btn" title="重置">
+            <span class="btn-icon">↺</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Circular Icon Step Flow Strip (Top) -->
+      <nav class="flow-strip" aria-label="擦皮鞋步驟">
+        <ol id="step-list" class="flow-circles"></ol>
+      </nav>
+
+      <!-- 3D-Projected Interactive Dip Badges under Right-Side Foam Bowl & Polish Jar -->
+      <button id="dip-foam-badge" class="dip-badge" type="button">
+        <span class="dip-emoji">🫧</span>
+        <span class="dip-text">泡沫碗</span>
+      </button>
+      <button id="dip-cream-badge" class="dip-badge" type="button">
+        <span class="dip-emoji">🍯</span>
+        <span class="dip-text">鞋油罐</span>
+      </button>
+
+      <!-- Compact Bottom Instruction & Manual Advance Card (No progress bar) -->
+      <section class="step-banner" id="step-banner">
+        <div class="step-banner-head">
+          <span class="step-pill" id="step-pill">STEP 1 / 6</span>
+          <h2 id="step-title">馬毛刷乾刷除塵</h2>
+          <span class="charge-chip hidden" id="charge-chip">需先沾取</span>
+        </div>
+        <p id="step-desc" class="step-desc">按住鞋面來回刷動，清除乾涸灰塵與細縫髒污</p>
+        <div class="banner-actions">
+          <button id="btn-prev-step" class="prev-btn hidden">← 上一步</button>
+          <span class="hint-text" id="hint-text">直接點左側檯面工具拿取使用</span>
+          <button id="btn-next-step" class="next-btn">下一步 →</button>
+        </div>
+      </section>
+
+      <!-- Final 4-Tier Evaluation Scorecard & Before/After Panel -->
+      <section class="reveal-panel hidden" id="reveal-panel">
+        <div class="grade-hero">
+          <span class="grade-eyebrow">工坊評鑑等級</span>
+          <div class="grade-title-row">
+            <span class="grade-badge" id="grade-badge">職人</span>
+            <span class="grade-score" id="grade-score">92%</span>
+          </div>
+          <p class="grade-comment" id="grade-comment">手藝精湛，皮革光澤均勻如鏡！</p>
+        </div>
+
+        <div class="step-score-grid" id="step-score-grid"></div>
+        <div class="residue-warning hidden" id="residue-warning"></div>
+
+        <div class="compare-control">
+          <span class="compare-label">翻新前</span>
+          <input id="compare-slider" type="range" min="0" max="100" value="100" />
+          <span class="compare-label highlight">你的成品</span>
+        </div>
+
+        <div class="reveal-actions">
+          <button id="btn-pick-another" class="pill-btn secondary">換別雙鞋</button>
+          <button id="btn-replay" class="pill-btn">再擦這雙</button>
+        </div>
+      </section>
+
+      <!-- Mobile Shoe Selection Overlay (3 Shoes Catalog) -->
+      <div id="shoe-picker-modal" class="shoe-modal">
+        <div class="shoe-modal-card">
+          <div class="shoe-modal-head">
+            <div>
+              <span class="modal-eyebrow">ATELIER CATALOG</span>
+              <h2>選擇要翻新的皮鞋</h2>
+            </div>
+            <button id="btn-close-picker" class="modal-close-btn" title="關閉">✕</button>
+          </div>
+          <p class="modal-sub">共 3 款手工皮鞋可選，鞋油罐將自動搭配對應色號</p>
+          <div id="shoe-cards" class="shoe-cards"></div>
+        </div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="step-toast" class="step-toast hidden"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
